@@ -5508,6 +5508,7 @@ bool CaptureOverlay::saveScreenshotFile(const QPixmap &result, bool useCliPath, 
             return false;
         }
     } else {
+        path = ComponentPaths::captureDirectory(path);
         QDir dir(path);
         if (!dir.exists() && !dir.mkpath(".")) {
             m_lastFailedSavePath = path;

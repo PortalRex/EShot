@@ -671,6 +671,9 @@ QWidget* SettingsDialog::createGeneralTab()
                             makePathRow(&m_gifPathEdit, TranslationManager::tr("defaultFolderHint")));
     mediaPathLayout->addRow(TranslationManager::tr("videosLabel"),
                             makePathRow(&m_videoPathEdit, TranslationManager::tr("defaultFolderHint")));
+    m_monthSubfoldersCheck = new QCheckBox(TranslationManager::tr("monthSubfolders"), mediaPathGroup);
+    m_monthSubfoldersCheck->setToolTip(TranslationManager::tr("tipMonthSubfolders"));
+    mediaPathLayout->addRow(m_monthSubfoldersCheck);
     layout->addWidget(mediaPathGroup);
 
     // Filename template
@@ -2262,6 +2265,8 @@ void SettingsDialog::loadSettings()
         m_videoPathEdit->setText(m_settings->contains("videoSavePath")
             ? m_settings->value("videoSavePath").toString()
             : ComponentPaths::defaultVideoDirectory());
+    if (m_monthSubfoldersCheck)
+        m_monthSubfoldersCheck->setChecked(m_settings->value("monthSubfolders", true).toBool());
     m_filenamePatternEdit->setText(m_settings->value("filenamePattern", "Screenshot_%Y-%M-%D_%h-%m-%s").toString());
     onFilenamePatternChanged(m_filenamePatternEdit->text());
 
@@ -2958,6 +2963,8 @@ void SettingsDialog::onSave()
     m_settings->setValue("screenshotSavePath", screenshotPath);
     m_settings->setValue("gifSavePath",        gifPath);
     m_settings->setValue("videoSavePath",      videoPath);
+    if (m_monthSubfoldersCheck)
+        m_settings->setValue("monthSubfolders", m_monthSubfoldersCheck->isChecked());
     m_settings->setValue("filenamePattern",    m_filenamePatternEdit->text());
     m_settings->setValue("autoStart",          m_autoStartCheck->isChecked());
     m_settings->setValue("showNotifications",  m_showNotificationsCheck->isChecked());
@@ -3155,6 +3162,8 @@ void SettingsDialog::onExportSettings()
     obj["screenshotSavePath"] = m_screenshotPathEdit ? m_screenshotPathEdit->text() : QString();
     obj["gifSavePath"] = m_gifPathEdit ? m_gifPathEdit->text() : QString();
     obj["videoSavePath"] = m_videoPathEdit ? m_videoPathEdit->text() : QString();
+    if (m_monthSubfoldersCheck)
+        obj["monthSubfolders"] = m_monthSubfoldersCheck->isChecked();
     obj["filenamePattern"] = m_filenamePatternEdit->text();
     obj["autoStart"] = m_autoStartCheck->isChecked();
     if (m_runElevatedCheck)
@@ -3317,6 +3326,8 @@ void SettingsDialog::onImportSettings()
     if (m_screenshotPathEdit && obj.contains("screenshotSavePath")) m_screenshotPathEdit->setText(obj["screenshotSavePath"].toString());
     if (m_gifPathEdit && obj.contains("gifSavePath")) m_gifPathEdit->setText(obj["gifSavePath"].toString());
     if (m_videoPathEdit && obj.contains("videoSavePath")) m_videoPathEdit->setText(obj["videoSavePath"].toString());
+    if (m_monthSubfoldersCheck && obj.contains("monthSubfolders"))
+        m_monthSubfoldersCheck->setChecked(obj["monthSubfolders"].toBool());
     if (obj.contains("filenamePattern")) m_filenamePatternEdit->setText(obj["filenamePattern"].toString());
     if (obj.contains("autoStart")) m_autoStartCheck->setChecked(obj["autoStart"].toBool());
     if (obj.contains("runElevated") && m_runElevatedCheck)

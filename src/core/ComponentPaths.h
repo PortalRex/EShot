@@ -12,6 +12,10 @@ QString defaultSaveDirectory();
 // Default folder for videos when none is configured (~/Videos/EShot).
 QString defaultVideoDirectory();
 
+// The folder a new capture goes into: this month's subfolder of baseDirectory
+// (e.g. "2026-12"), or baseDirectory itself when month folders are turned off.
+QString captureDirectory(const QString &baseDirectory);
+
 // Per-user folder for optional components (FFmpeg, Tesseract) downloaded when
 // the install folder is not writable, e.g. an all-users install in Program Files.
 QString userComponentsDirectory();

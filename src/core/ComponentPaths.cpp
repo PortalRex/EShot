@@ -1,8 +1,10 @@
 #include "ComponentPaths.h"
 
 #include <QCoreApplication>
+#include <QDate>
 #include <QDir>
 #include <QFileInfo>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QTemporaryFile>
 
@@ -22,6 +24,14 @@ QString defaultVideoDirectory()
     if (moviesPath.trimmed().isEmpty())
         return QDir(defaultSaveDirectory()).filePath(QStringLiteral("Videos"));
     return QDir(moviesPath).filePath(QStringLiteral("EShot"));
+}
+
+QString captureDirectory(const QString &baseDirectory)
+{
+    const QSettings settings(QStringLiteral("EShot"), QStringLiteral("EShot"));
+    if (!settings.value(QStringLiteral("monthSubfolders"), true).toBool())
+        return baseDirectory;
+    return QDir(baseDirectory).filePath(QDate::currentDate().toString(QStringLiteral("yyyy-MM")));
 }
 
 QString userComponentsDirectory()

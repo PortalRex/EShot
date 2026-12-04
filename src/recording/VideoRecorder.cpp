@@ -2198,7 +2198,8 @@ QString VideoRecorder::makeDefaultOutputPath() const
         : ComponentPaths::defaultVideoDirectory();
     if (configuredDir.isEmpty())
         configuredDir = s.value("savePath").toString().trimmed();
-    candidates << (configuredDir.isEmpty() ? ComponentPaths::defaultSaveDirectory() : configuredDir)
+    candidates << ComponentPaths::captureDirectory(
+                      configuredDir.isEmpty() ? ComponentPaths::defaultSaveDirectory() : configuredDir)
                << QStandardPaths::writableLocation(QStandardPaths::MoviesLocation)
                << QStandardPaths::writableLocation(QStandardPaths::PicturesLocation)
                << QStandardPaths::writableLocation(QStandardPaths::TempLocation)

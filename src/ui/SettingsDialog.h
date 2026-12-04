@@ -104,6 +104,7 @@ private:
     QLineEdit *m_screenshotPathEdit = nullptr;
     QLineEdit *m_gifPathEdit = nullptr;
     QLineEdit *m_videoPathEdit = nullptr;
+    QCheckBox *m_monthSubfoldersCheck = nullptr;
     QLineEdit *m_filenamePatternEdit = nullptr;
     QLabel *m_patternPreviewLabel = nullptr;
     QCheckBox *m_autoStartCheck = nullptr;

@@ -198,9 +198,9 @@ QString ScreenRecorder::makeDefaultOutputPath() const
     if (configuredDir.isEmpty())
         configuredDir = s.value("savePath").toString().trimmed();
     if (!configuredDir.isEmpty()) {
-        candidates << configuredDir;
+        candidates << ComponentPaths::captureDirectory(configuredDir);
     } else {
-        candidates << ComponentPaths::defaultSaveDirectory();
+        candidates << ComponentPaths::captureDirectory(ComponentPaths::defaultSaveDirectory());
     }
     candidates << QStandardPaths::writableLocation(QStandardPaths::PicturesLocation)
                << QStandardPaths::writableLocation(QStandardPaths::MoviesLocation)
